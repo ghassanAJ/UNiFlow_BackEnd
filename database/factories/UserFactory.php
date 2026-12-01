@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\Role;
+use App\Models\Student;
+use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -39,17 +41,50 @@ class UserFactory extends Factory
         ]);
     }
 
-    public function teacher(): static
+    public function teacherAccount(): static
     {
         return $this->state(fn (array $attributes) => [
             'role' => Role::Teacher,
         ]);
     }
 
-    public function student(): static
+    public function teacher(): static
+    {
+        return $this->teacherAccount()->afterCreating(function (User $user) {
+            if ($user->teacherProfile()->exists()) {
+                return;
+            }
+
+            Teacher::query()->create([
+                'user_id' => $user->id,
+                'name' => $user->name,
+                'photo' => null,
+                'email' => $user->email,
+                'phone' => null,
+            ]);
+        });
+    }
+
+    public function studentAccount(): static
     {
         return $this->state(fn (array $attributes) => [
             'role' => Role::Student,
         ]);
+    }
+
+    public function student(): static
+    {
+        return $this->studentAccount()->afterCreating(function (User $user) {
+            if ($user->studentProfile()->exists()) {
+                return;
+            }
+
+            Student::query()->create([
+                'user_id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'college_id' => $user->college_id,
+            ]);
+        });
     }
 }

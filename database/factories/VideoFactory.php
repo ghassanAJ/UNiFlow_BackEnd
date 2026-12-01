@@ -16,7 +16,8 @@ class VideoFactory extends Factory
         return [
             'chapter_id' => Chapter::factory(),
             'title' => fake()->sentence(3),
-            'path' => 'videos/'.fake()->uuid().'.mp4',
+            'url' => 'https://example.com/videos/'.fake()->uuid(),
+            'path' => null,
             'sort_order' => fake()->numberBetween(1, 10),
         ];
     }

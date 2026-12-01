@@ -30,6 +30,10 @@ variables:
     value: ''
   - key: student_token_previous
     value: ''
+  - key: student_id
+    value: ''
+  - key: program_course_id
+    value: ''
 scripts:
   - type: http:beforeRequest
     language: text/javascript

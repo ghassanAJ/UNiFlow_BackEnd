@@ -4,7 +4,6 @@ namespace Database\Factories;
 
 use App\Enums\EnrollmentStatus;
 use App\Models\Course;
-use App\Models\Enrollment;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
@@ -18,14 +17,14 @@ class EnrollmentFactory extends Factory
         return [
             'user_id' => User::factory()->student(),
             'course_id' => Course::factory(),
-            'status' => EnrollmentStatus::Pending,
+            'status' => EnrollmentStatus::Studying,
         ];
     }
 
-    public function approved(): static
+    public function studying(): static
     {
         return $this->state(fn (array $attributes) => [
-            'status' => EnrollmentStatus::Approved,
+            'status' => EnrollmentStatus::Studying,
         ]);
     }
 }

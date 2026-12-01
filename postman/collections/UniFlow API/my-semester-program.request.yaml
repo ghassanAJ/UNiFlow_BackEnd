@@ -1,0 +1,18 @@
+$kind: http-request
+name: My semester program
+method: GET
+url: '{{base_url}}/api/my-program'
+order: 11300
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{student_token}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('student reads the semester program', function () {
+        pm.response.to.have.status(200);
+        pm.expect(pm.response.json().program).to.be.an('array');
+      });

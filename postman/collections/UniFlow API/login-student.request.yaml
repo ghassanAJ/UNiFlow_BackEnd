@@ -23,4 +23,5 @@ scripts:
         pm.expect(body.user.role).to.eql('student');
         pm.expect(body.token).to.be.a('string').and.not.empty;
         pm.collectionVariables.set('student_token', body.token);
+        pm.collectionVariables.set('student_id', body.user.id);
       });

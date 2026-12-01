@@ -16,6 +16,9 @@ class QuizFactory extends Factory
         return [
             'chapter_id' => Chapter::factory(),
             'title' => fake()->sentence(3),
+            'duration_minutes' => 20,
+            'full_mark' => 100,
+            'questions_count' => 5,
         ];
     }
 }

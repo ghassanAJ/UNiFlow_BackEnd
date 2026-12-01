@@ -4,7 +4,6 @@ namespace App\Enums;
 
 enum CourseStatus: string
 {
-    case Draft = 'draft';
-    case Published = 'published';
-    case Suspended = 'suspended';
+    case Available = 'available';
+    case Unavailable = 'unavailable';
 }

@@ -6,8 +6,11 @@ use App\Enums\Role;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
@@ -25,6 +28,7 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'college_id',
     ];
 
     protected $hidden = [
@@ -40,9 +44,29 @@ class User extends Authenticatable
         ];
     }
 
-    public function taughtCourses(): HasMany
+    public function college(): BelongsTo
     {
-        return $this->hasMany(Course::class, 'teacher_id');
+        return $this->belongsTo(College::class);
+    }
+
+    public function studentProfile(): HasOne
+    {
+        return $this->hasOne(Student::class);
+    }
+
+    public function teacherProfile(): HasOne
+    {
+        return $this->hasOne(Teacher::class);
+    }
+
+    public function taughtCourses(): HasManyThrough
+    {
+        return $this->hasManyThrough(Course::class, Teacher::class, 'user_id', 'teacher_id');
+    }
+
+    public function semesterProgramCourses(): HasMany
+    {
+        return $this->hasMany(SemesterProgramCourse::class, 'student_id');
     }
 
     public function enrollments(): HasMany
@@ -113,17 +137,27 @@ class User extends Authenticatable
     }
 
     /**
-     * @return array{id: int, name: string, university_id: string, email: string, role: string}
+     * @return array<string, mixed>
      */
     public function toAuthArray(): array
     {
-        return [
+        $payload = [
             'id' => $this->id,
             'name' => $this->name,
             'university_id' => $this->university_id,
             'email' => $this->email,
             'role' => $this->role->value,
         ];
+
+        if ($this->isStudent()) {
+            $this->loadMissing('college');
+            $payload['college'] = $this->college === null ? null : [
+                'id' => $this->college->id,
+                'name' => $this->college->name,
+            ];
+        }
+
+        return $payload;
     }
 
 }

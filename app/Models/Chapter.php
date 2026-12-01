@@ -16,6 +16,7 @@ class Chapter extends Model
     protected $fillable = [
         'course_id',
         'title',
+        'description',
         'sort_order',
     ];
 
@@ -29,13 +30,36 @@ class Chapter extends Model
         return $this->hasMany(Video::class)->orderBy('sort_order');
     }
 
-    public function pdfFiles(): HasMany
+    public function files(): HasMany
     {
         return $this->hasMany(PdfFile::class);
+    }
+
+    public function pdfFiles(): HasMany
+    {
+        return $this->files();
     }
 
     public function quiz(): HasOne
     {
         return $this->hasOne(Quiz::class);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toApiArray(): array
+    {
+        $this->loadMissing(['videos', 'files', 'quiz']);
+
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'description' => $this->description,
+            'sort_order' => $this->sort_order,
+            'videos' => $this->videos->map(fn (Video $video) => $video->toApiArray())->all(),
+            'files' => $this->files->map(fn (PdfFile $file) => $file->toApiArray())->all(),
+            'quiz' => $this->quiz?->toApiArray(),
+        ];
     }
 }

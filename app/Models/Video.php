@@ -2,9 +2,11 @@
 
 namespace App\Models;
 
+use App\Support\PublicUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 
 class Video extends Model
 {
@@ -14,6 +16,7 @@ class Video extends Model
     protected $fillable = [
         'chapter_id',
         'title',
+        'url',
         'path',
         'sort_order',
     ];
@@ -21,5 +24,24 @@ class Video extends Model
     public function chapter(): BelongsTo
     {
         return $this->belongsTo(Chapter::class);
+    }
+
+    /**
+     * @return array{id: int, title: string, sort_order: int, url: string|null}
+     */
+    public function toApiArray(): array
+    {
+        $url = $this->url;
+
+        if (($url === null || $url === '') && $this->path) {
+            $url = Storage::disk('public')->url($this->path);
+        }
+
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'sort_order' => $this->sort_order,
+            'url' => PublicUrl::from($url),
+        ];
     }
 }

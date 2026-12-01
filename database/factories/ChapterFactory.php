@@ -16,7 +16,8 @@ class ChapterFactory extends Factory
         return [
             'course_id' => Course::factory(),
             'title' => fake()->sentence(2),
-            'sort_order' => fake()->numberBetween(1, 10),
+            'description' => fake()->paragraph(),
+            'sort_order' => fake()->unique()->numberBetween(1, 10000),
         ];
     }
 }

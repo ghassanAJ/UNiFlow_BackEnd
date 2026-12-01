@@ -34,4 +34,27 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Course::class);
     }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toApiArray(): array
+    {
+        $this->loadMissing('course.specialization');
+
+        return [
+            'id' => $this->id,
+            'status' => $this->status->value,
+            'course' => [
+                'id' => $this->course->id,
+                'title' => $this->course->title,
+                'status' => $this->course->status->value,
+                'type' => $this->course->type->value,
+                'specialization' => [
+                    'id' => $this->course->specialization->id,
+                    'name' => $this->course->specialization->name,
+                ],
+            ],
+        ];
+    }
 }

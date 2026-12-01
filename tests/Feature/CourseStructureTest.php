@@ -23,12 +23,12 @@ class CourseStructureTest extends TestCase
     public function test_a_teacher_can_own_many_courses_and_a_course_has_one_teacher(): void
     {
         $teacher = User::factory()->teacher()->create();
-        $courses = Course::factory()->count(2)->for($teacher, 'teacher')->create();
+        $courses = Course::factory()->count(2)->for($teacher->teacherProfile, 'teacher')->create();
 
         $this->assertTrue($teacher->isTeacher());
         $this->assertCount(2, $teacher->taughtCourses);
-        $this->assertTrue($courses[0]->teacher->is($teacher));
-        $this->assertTrue($courses[1]->teacher->is($teacher));
+        $this->assertTrue($courses[0]->teacher->user->is($teacher));
+        $this->assertTrue($courses[1]->teacher->is($courses[0]->teacher));
     }
 
     public function test_a_course_has_chapters_with_videos_pdfs_and_one_quiz(): void
@@ -66,11 +66,11 @@ class CourseStructureTest extends TestCase
         $enrollment = Enrollment::factory()
             ->for($student, 'student')
             ->for($course)
-            ->approved()
+            ->studying()
             ->create();
 
         $this->assertSame(Role::Student, $student->role);
-        $this->assertSame(EnrollmentStatus::Approved, $enrollment->status);
+        $this->assertSame(EnrollmentStatus::Studying, $enrollment->status);
         $this->assertTrue($student->enrolledCourses->contains($course));
         $this->assertTrue($course->students->contains($student));
 

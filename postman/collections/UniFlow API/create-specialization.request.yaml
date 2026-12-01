@@ -1,0 +1,20 @@
+$kind: http-request
+name: Create specialization
+method: POST
+url: '{{base_url}}/api/specializations'
+order: 11100
+auth:
+  type: bearer
+  credentials:
+    - key: token
+      value: '{{admin_token}}'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "college_id": 1,
+      "name": "هندسة البرمجيات"
+    }

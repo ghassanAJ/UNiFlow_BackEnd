@@ -15,6 +15,9 @@ class Quiz extends Model
     protected $fillable = [
         'chapter_id',
         'title',
+        'duration_minutes',
+        'full_mark',
+        'questions_count',
     ];
 
     public function chapter(): BelongsTo
@@ -25,5 +28,19 @@ class Quiz extends Model
     public function questions(): HasMany
     {
         return $this->hasMany(Question::class);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toApiArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'duration_minutes' => $this->duration_minutes,
+            'full_mark' => $this->full_mark,
+            'questions_count' => $this->questions_count,
+        ];
     }
 }

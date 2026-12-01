@@ -15,13 +15,6 @@ class UserDirectoryController extends Controller
         ]);
     }
 
-    public function teachers(): JsonResponse
-    {
-        return response()->json([
-            'teachers' => $this->usersWithRole(Role::Teacher),
-        ]);
-    }
-
     /**
      * @return list<array{id: int, name: string, university_id: string, email: string, role: string}>
      */
