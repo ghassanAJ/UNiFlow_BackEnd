@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Models\Announcement;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AnnouncementTest extends TestCase
@@ -13,17 +15,18 @@ class AnnouncementTest extends TestCase
 
     public function test_an_admin_creates_lists_shows_updates_and_deletes_an_announcement(): void
     {
+        Storage::fake('public');
+
         $admin = User::factory()->admin()->create(['password' => 'admin123']);
         $token = $this->tokenFor($admin, 'admin123');
 
-        $announcementId = $this->withToken($token)->postJson('/api/announcements', [
+        $announcementId = $this->withToken($token)->post('/api/announcements', [
             'title' => 'بدء التسجيل',
             'description' => 'يفتح التسجيل يوم الاثنين.',
-            'image_url' => 'https://placehold.co/800x400?text=Announcement',
+            'image' => UploadedFile::fake()->create('cover.jpg', 20, 'image/jpeg'),
             'published_at' => '2026-12-01 09:00:00',
         ])->assertCreated()
             ->assertJsonPath('announcement.title', 'بدء التسجيل')
-            ->assertJsonPath('announcement.image_url', 'https://placehold.co/800x400?text=Announcement')
             ->json('announcement.id');
 
         $this->withToken($token)->getJson('/api/announcements')
@@ -35,10 +38,10 @@ class AnnouncementTest extends TestCase
             ->assertOk()
             ->assertJsonPath('announcement.description', 'يفتح التسجيل يوم الاثنين.');
 
-        $this->withToken($token)->putJson("/api/announcements/{$announcementId}", [
+        $this->withToken($token)->put("/api/announcements/{$announcementId}", [
             'title' => 'تأجيل التسجيل',
             'description' => 'تم تأجيل التسجيل يوماً واحداً.',
-            'image_url' => 'https://placehold.co/800x400?text=Updated',
+            'image' => UploadedFile::fake()->create('updated.jpg', 20, 'image/jpeg'),
             'published_at' => '2026-12-02 09:00:00',
         ])->assertOk()
             ->assertJsonPath('announcement.title', 'تأجيل التسجيل');

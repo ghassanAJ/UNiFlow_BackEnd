@@ -30,7 +30,8 @@ class CourseMaterialController extends Controller
     {
         $video = $chapter->videos()->create([
             'title' => $request->string('title')->toString(),
-            'url' => $request->string('url')->toString(),
+            'path' => $request->file('file')->store($this->videoDirectory($chapter), 'public'),
+            'url' => null,
             'sort_order' => $request->integer('sort_order'),
         ]);
 
@@ -41,11 +42,21 @@ class CourseMaterialController extends Controller
 
     public function updateVideo(StoreVideoRequest $request, Video $video): JsonResponse
     {
-        $video->update([
+        $attributes = [
             'title' => $request->string('title')->toString(),
-            'url' => $request->string('url')->toString(),
             'sort_order' => $request->integer('sort_order'),
-        ]);
+        ];
+
+        if ($request->hasFile('file')) {
+            if ($video->path) {
+                Storage::disk('public')->delete($video->path);
+            }
+
+            $attributes['path'] = $request->file('file')->store($this->videoDirectory($video->chapter), 'public');
+            $attributes['url'] = null;
+        }
+
+        $video->update($attributes);
 
         return response()->json([
             'video' => $video->toApiArray(),
@@ -164,6 +175,11 @@ class CourseMaterialController extends Controller
 
         return CourseAccess::canManage($user, $chapter->course)
             || CourseAccess::canViewContent($user, $chapter->course);
+    }
+
+    private function videoDirectory(Chapter $chapter): string
+    {
+        return "courses/{$chapter->course_id}/chapters/{$chapter->id}/videos";
     }
 
     private function extensionMatches(ChapterFileType $type, string $extension): bool

@@ -16,7 +16,11 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'role' => EnsureUserHasRole::class,
+            'dashboard.admin' => \App\Http\Middleware\EnsureDashboardAdmin::class,
+            'dashboard.locale' => \App\Http\Middleware\SetDashboardLocale::class,
         ]);
+        $middleware->redirectGuestsTo(fn () => route('dashboard.login'));
+        $middleware->redirectUsersTo(fn () => route('dashboard.home'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

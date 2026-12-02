@@ -20,7 +20,7 @@ class AnnouncementRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string', 'max:5000'],
-            'image_url' => ['required', 'url', 'max:2048'],
+            'image' => [$this->isMethod('POST') ? 'required' : 'nullable', 'image', 'max:2048'],
             'published_at' => ['required', 'date'],
         ];
     }
@@ -33,8 +33,9 @@ class AnnouncementRequest extends FormRequest
         return [
             'title.required' => 'عنوان الإعلان مطلوب.',
             'description.required' => 'وصف الإعلان مطلوب.',
-            'image_url.required' => 'رابط صورة الإعلان مطلوب.',
-            'image_url.url' => 'رابط صورة الإعلان غير صالح.',
+            'image.required' => 'صورة الإعلان مطلوبة.',
+            'image.image' => 'صورة الإعلان يجب أن تكون ملفاً صورياً.',
+            'image.max' => 'حجم صورة الإعلان يجب ألا يتجاوز 2 ميغابايت.',
             'published_at.required' => 'وقت النشر مطلوب.',
             'published_at.date' => 'وقت النشر غير صالح.',
         ];

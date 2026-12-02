@@ -6,6 +6,7 @@ use App\Http\Requests\AnnouncementRequest;
 use App\Models\Announcement;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AnnouncementController extends Controller
 {
@@ -26,7 +27,7 @@ class AnnouncementController extends Controller
 
     public function store(AnnouncementRequest $request): JsonResponse
     {
-        $announcement = Announcement::query()->create($request->validated());
+        $announcement = Announcement::query()->create($this->attributes($request));
 
         return response()->json([
             'announcement' => $announcement->toApiArray(),
@@ -46,7 +47,7 @@ class AnnouncementController extends Controller
 
     public function update(AnnouncementRequest $request, Announcement $announcement): JsonResponse
     {
-        $announcement->update($request->validated());
+        $announcement->update($this->attributes($request));
 
         return response()->json([
             'announcement' => $announcement->toApiArray(),
@@ -60,5 +61,20 @@ class AnnouncementController extends Controller
         return response()->json([
             'message' => 'تم حذف الإعلان.',
         ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function attributes(AnnouncementRequest $request): array
+    {
+        $attributes = collect($request->validated())->except(['image'])->all();
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('announcements', 'public');
+            $attributes['image_url'] = url(Storage::disk('public')->url($path));
+        }
+
+        return $attributes;
     }
 }

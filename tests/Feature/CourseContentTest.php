@@ -35,14 +35,13 @@ class CourseContentTest extends TestCase
             ->assertJsonPath('chapter.description', 'مقدمة في قواعد البيانات')
             ->json('chapter.id');
 
-        $this->withToken($token)->postJson("/api/chapters/{$chapterId}/videos", [
+        $this->withToken($token)->post("/api/chapters/{$chapterId}/videos", [
             'title' => 'محاضرة 1',
-            'url' => 'https://example.com/lectures/1',
             'sort_order' => 1,
+            'file' => UploadedFile::fake()->create('lecture.mp4', 200, 'video/mp4'),
         ])
             ->assertCreated()
-            ->assertJsonPath('video.title', 'محاضرة 1')
-            ->assertJsonPath('video.url', 'https://example.com/lectures/1');
+            ->assertJsonPath('video.title', 'محاضرة 1');
 
         $this->withToken($token)->post("/api/chapters/{$chapterId}/files", [
             'title' => 'ملخص',

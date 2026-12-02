@@ -33,7 +33,7 @@ class StoreVideoRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'url' => ['required', 'url', 'max:2048'],
+            'file' => [$this->isMethod('POST') ? 'required' : 'nullable', 'file', 'mimes:mp4,mov,webm,mkv,avi', 'max:30720'],
             'sort_order' => ['required', 'integer', 'min:1'],
         ];
     }
@@ -45,8 +45,9 @@ class StoreVideoRequest extends FormRequest
     {
         return [
             'title.required' => 'عنوان الفيديو مطلوب.',
-            'url.required' => 'رابط الفيديو مطلوب.',
-            'url.url' => 'رابط الفيديو غير صالح.',
+            'file.required' => 'ملف الفيديو مطلوب.',
+            'file.mimes' => 'الفيديو يجب أن يكون mp4 أو mov أو webm أو mkv أو avi.',
+            'file.max' => 'حجم الفيديو يجب ألا يتجاوز 30 ميغابايت.',
             'sort_order.required' => 'ترتيب الفيديو مطلوب.',
             'sort_order.min' => 'ترتيب الفيديو يجب أن يكون 1 على الأقل.',
         ];

@@ -64,17 +64,17 @@ class LectureContentTest extends TestCase
         $chapter = Chapter::factory()->for($course)->create(['sort_order' => 1]);
         $token = $this->tokenFor($teacher, 'teacher123');
 
-        $videoId = $this->withToken($token)->postJson("/api/chapters/{$chapter->id}/videos", [
+        $videoId = $this->withToken($token)->post("/api/chapters/{$chapter->id}/videos", [
             'title' => 'شرح المقدمة',
-            'url' => 'https://example.com/videos/intro',
             'sort_order' => 1,
+            'file' => UploadedFile::fake()->create('intro.mp4', 200, 'video/mp4'),
         ])->assertCreated()->json('video.id');
 
-        $this->withToken($token)->putJson("/api/videos/{$videoId}", [
+        $this->withToken($token)->put("/api/videos/{$videoId}", [
             'title' => 'شرح المقدمة المحدث',
-            'url' => 'https://example.com/videos/intro-2',
             'sort_order' => 1,
-        ])->assertOk()->assertJsonPath('video.url', 'https://example.com/videos/intro-2');
+            'file' => UploadedFile::fake()->create('intro-2.mp4', 200, 'video/mp4'),
+        ])->assertOk()->assertJsonPath('video.title', 'شرح المقدمة المحدث');
 
         $this->withToken($token)->post("/api/chapters/{$chapter->id}/files", [
             'title' => 'شرائح المحاضرة',
