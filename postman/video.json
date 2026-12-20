@@ -1,0 +1,357 @@
+{
+  "info": {
+    "_postman_id": "d913bd20-83ba-4fb6-b824-6e9a1f148f73",
+    "name": "UniFlow Videos",
+    "description": "Postman collection for listing, uploading, updating, and deleting course videos. Sign in as an admin or the course teacher. Set courseId and chapterId from the List Courses and List Chapters responses.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "adminUniversityId",
+      "value": "1001",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "admin123",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "courseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "chapterId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "videoId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Login Admin",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"university_id\": \"{{adminUniversityId}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Admin login is successful', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.token).to.be.a('string').and.not.empty;",
+              "  pm.expect(body.user.role).to.eql('admin');",
+              "  pm.collectionVariables.set('adminToken', body.token);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List Courses",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses"
+          ]
+        },
+        "description": "Find a course, then copy its id to the courseId collection variable."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Courses are listed', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().courses).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List Chapters",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/courses/{{courseId}}/chapters",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "courses",
+            "{{courseId}}",
+            "chapters"
+          ]
+        },
+        "description": "Set courseId first. Copy a chapter id from the response to chapterId."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Chapters are listed', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().chapters).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List Chapter Videos",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/chapters/{{chapterId}}/videos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "chapters",
+            "{{chapterId}}",
+            "videos"
+          ]
+        },
+        "description": "Lists videos in the selected chapter."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Videos are listed', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().videos).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Upload Video",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "فيديو تجريبي",
+              "type": "text"
+            },
+            {
+              "key": "sort_order",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/chapters/{{chapterId}}/videos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "chapters",
+            "{{chapterId}}",
+            "videos"
+          ]
+        },
+        "description": "Choose a video file in the file field. Allowed formats: mp4, mov, webm, mkv, avi; maximum size: 30 MB. This request saves the new videoId."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Video is uploaded', function () {",
+              "  pm.response.to.have.status(201);",
+              "  const video = pm.response.json().video;",
+              "  pm.expect(video.id).to.be.a('number');",
+              "  pm.collectionVariables.set('videoId', String(video.id));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Video",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "فيديو معدل",
+              "type": "text"
+            },
+            {
+              "key": "sort_order",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/videos/{{videoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "videos",
+            "{{videoId}}"
+          ]
+        },
+        "description": "Updates the title and order. To replace the video, choose a file; otherwise leave the file field empty."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Video is updated', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().video.id).to.eql(Number(pm.collectionVariables.get('videoId')));",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete Video",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{baseUrl}}/api/videos/{{videoId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "videos",
+            "{{videoId}}"
+          ]
+        },
+        "description": "Deletes the selected video and its uploaded file."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Video is deleted', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().message).to.be.a('string');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
