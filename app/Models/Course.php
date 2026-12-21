@@ -110,6 +110,9 @@ class Course extends Model
 
         if ($viewer?->isStudent()) {
             $payload['enrolled'] = $this->isApprovedFor($viewer);
+            if ($payload['enrolled']) {
+                $payload['progress'] = \App\Support\CourseProgress::for($viewer, $this);
+            }
         }
 
         if ($includeContent) {

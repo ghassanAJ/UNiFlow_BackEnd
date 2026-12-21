@@ -4,10 +4,13 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\ChapterController;
 use App\Http\Controllers\CollegeController;
+use App\Http\Controllers\CollegeTeacherController;
+use App\Http\Controllers\CourseProgressController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\CourseMessageController;
 use App\Http\Controllers\CourseMaterialController;
 use App\Http\Controllers\CourseReviewController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\RoleAreaController;
 use App\Http\Controllers\SemesterProgramController;
@@ -17,9 +20,11 @@ use App\Http\Controllers\TeacherController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'store']);
+Route::get('/videos/{video}/stream', [CourseMaterialController::class, 'streamVideo'])->name('videos.stream');
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/my-profile', [ProfileController::class, 'show']);
     Route::put('/password', [AuthController::class, 'updatePassword']);
     Route::post('/logout', [AuthController::class, 'destroy']);
 
@@ -29,6 +34,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/courses', [CourseController::class, 'index']);
     Route::get('/courses/{course}', [CourseController::class, 'show']);
     Route::get('/courses/{course}/reviews', [CourseReviewController::class, 'index']);
+    Route::get('/courses/{course}/progress', [CourseProgressController::class, 'show']);
     Route::put('/courses/{course}', [CourseController::class, 'update']);
 
     Route::get('/courses/{course}/messages', [CourseMessageController::class, 'index']);
@@ -42,6 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/chapters/{chapter}', [ChapterController::class, 'destroy']);
     Route::get('/chapters/{chapter}/videos', [CourseMaterialController::class, 'indexVideos']);
     Route::post('/chapters/{chapter}/videos', [CourseMaterialController::class, 'storeVideo']);
+    Route::get('/videos/{video}', [CourseMaterialController::class, 'showVideo']);
     Route::put('/videos/{video}', [CourseMaterialController::class, 'updateVideo']);
     Route::delete('/videos/{video}', [CourseMaterialController::class, 'destroyVideo']);
     Route::get('/chapters/{chapter}/files', [CourseMaterialController::class, 'indexFiles']);
@@ -59,6 +66,11 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/my-program', [SemesterProgramController::class, 'mine']);
         Route::post('/courses/{course}/reviews', [CourseReviewController::class, 'store']);
         Route::put('/courses/{course}/reviews', [CourseReviewController::class, 'update']);
+        Route::post('/quizzes/{quiz}/result', [CourseProgressController::class, 'storeResult']);
+    });
+
+    Route::middleware('role:student,teacher')->group(function () {
+        Route::get('/college/teachers', [CollegeTeacherController::class, 'index']);
     });
 
     Route::middleware('role:admin')->group(function () {

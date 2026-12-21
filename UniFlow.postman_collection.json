@@ -1,0 +1,3804 @@
+{
+  "info": {
+    "_postman_id": "6477a197-b3e4-464d-82d5-52a0a6b2f317",
+    "name": "UniFlow",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59356209",
+    "_collection_link": "https://go.postman.co/collection/59356209-6477a197-b3e4-464d-82d5-52a0a6b2f317?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "log in admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('admin_token', pm.response.json().token);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": [],
+                "requests": []
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"university_id\": \"1001\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "log in admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"university_id\": \"1001\",\r\n  \"password\": \"admin123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:8000/api/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.12"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 16:14:31 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"token\": \"21|48P6SsI0FiJqlI9h01KerPpc5FP2KjVjbYoAZfKx5ab0c0de\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n        \"id\": 1,\n        \"name\": \"سامي خوري\",\n        \"university_id\": \"1001\",\n        \"email\": \"admin@uniflow.test\",\n        \"role\": \"admin\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "log in teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('teacher_token', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"university_id\": \"2001\",\r\n  \"password\": \"teacher123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "log in student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('student_token', body.token);",
+                  "    pm.collectionVariables.set('student_id', String(body.user.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"university_id\": \"3001\",\r\n  \"password\": \"student1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/login",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "log in student",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"university_id\": \"2022105\",\r\n  \"password\": \"@ghassan123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://127.0.0.1:8000/api/login",
+                  "protocol": "http",
+                  "host": [
+                    "127",
+                    "0",
+                    "0",
+                    "1"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.12"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 16:13:13 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"token\": \"20|fEvcmkgpuuopDtOMtG3sLjlnN0RWELS5dWh9T41ae83e5bd0\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n        \"id\": 25,\n        \"name\": \"ghassan\",\n        \"university_id\": \"2022105\",\n        \"email\": \"ajajighassan@gmail.com\",\n        \"role\": \"student\",\n        \"college\": null\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "user account",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer 13|PbsQXEXE1ay0vbIqvDWHn07DKdbu6QBXFU1DWhlM447b4aa1"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/me",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change password",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer 34|4ZaiQirLyMJYFwor6lZqle5xhw4cB9thP4uWucnq28808d15"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"current_password\": \"student123\",\r\n  \"password\": \"student1234\",\r\n  \"password_confirmation\": \"student1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/password",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "password"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "log out",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer 36|MSzN6akqbH6HY6s1Hj2MXwjjuOf7g9LFobfhnGm63f58fb28"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/logout",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/my-profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "my-profile"
+              ]
+            },
+            "description": "يعيد بروفايل صاحب التوكن. للطالب: بياناته وكليته وتسجيلاته وبرنامجه الفصلي. للمدرّس: هاتفه وصورته ومواده بعد أي تعديل من الأدمن. التطبيق يعيد طلب هذا المسار أو /api/me بعد التعديل حتى تظهر البيانات الجديدة."
+          },
+          "response": []
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "packages": [],
+            "requests": [],
+            "exec": [
+              ""
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "packages": [],
+            "requests": [],
+            "exec": [
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "List courses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/courses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "List courses",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/courses",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.12"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 17:08:24 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"courses\": [\n        {\n            \"id\": 1,\n            \"title\": \"هندسة البرمجيات المتقدمة\",\n            \"description\": \"تطبيقات عملية في بناء الأنظمة.\",\n            \"image_url\": \"https://placehold.co/800x450?text=Software\",\n            \"status\": \"available\",\n            \"type\": \"practical\",\n            \"average_rating\": null,\n            \"teacher\": {\n                \"id\": 5,\n                \"name\": \"طارق نجار\",\n                \"photo\": null,\n                \"email\": \"tarek.najjar@uniflow.test\",\n                \"phone\": null,\n                \"university_id\": \"2005\",\n                \"role\": \"teacher\",\n                \"courses_count\": 1\n            },\n            \"specialization\": {\n                \"id\": 1,\n                \"name\": \"هندسة البرمجيات\",\n                \"college\": {\n                    \"id\": 1,\n                    \"name\": \"كلية الهندسة المعلوماتية\"\n                }\n            }\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create course",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "m3yB9UunvBVcTThHrCr6FLHy1fNTXaJPvleZMklv4f07ca83",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "برمجة 2",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "تتضمن مفاهيم OOP كاملة.",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "صورة المادة من الجهاز، jpg أو png، حتى 2 ميغابايت.",
+                  "src": []
+                },
+                {
+                  "key": "teacher_id",
+                  "value": "6",
+                  "type": "text"
+                },
+                {
+                  "key": "specialization_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "type": "text",
+                  "description": "available أو unavailable"
+                },
+                {
+                  "key": "type",
+                  "value": "practical",
+                  "type": "text",
+                  "description": "practical أو theoretical"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/courses",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "courses"
+              ]
+            },
+            "description": "ينشئ مادة. الصورة تُختار من الجهاز (حتى 2 ميغابايت)."
+          },
+          "response": [
+            {
+              "name": "Create course",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"title\": \"هندسة البرمجيات المتقدمة\",\n    \"description\": \"تطبيقات عملية في بناء الأنظمة.\",\n    \"image_url\": \"https://placehold.co/800x450?text=Software\",\n    \"teacher_id\": 5,\n    \"specialization_id\": 1,\n    \"status\": \"available\",\n    \"type\": \"practical\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/courses",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.12"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 16:42:31 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"course\": {\n        \"id\": 1,\n        \"title\": \"هندسة البرمجيات المتقدمة\",\n        \"description\": \"تطبيقات عملية في بناء الأنظمة.\",\n        \"image_url\": \"https://placehold.co/800x450?text=Software\",\n        \"status\": \"available\",\n        \"type\": \"practical\",\n        \"average_rating\": null,\n        \"teacher\": {\n            \"id\": 5,\n            \"name\": \"طارق نجار\",\n            \"photo\": null,\n            \"email\": \"tarek.najjar@uniflow.test\",\n            \"phone\": null,\n            \"university_id\": \"2005\",\n            \"role\": \"teacher\",\n            \"courses_count\": 1\n        },\n        \"specialization\": {\n            \"id\": 1,\n            \"name\": \"هندسة البرمجيات\",\n            \"college\": {\n                \"id\": 1,\n                \"name\": \"كلية الهندسة المعلوماتية\"\n            }\n        }\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Show course",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Show course",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/courses/{{course_id}}",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "courses",
+                    "{{course_id}}"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.12"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 18:32:39 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"course\": {\n        \"id\": 1,\n        \"title\": \"هندسة البرمجيات المتقدمة\",\n        \"description\": \"تطبيقات عملية في بناء الأنظمة.\",\n        \"image_url\": \"https://placehold.co/800x450?text=Software\",\n        \"status\": \"available\",\n        \"type\": \"practical\",\n        \"average_rating\": null,\n        \"teacher\": {\n            \"id\": 5,\n            \"name\": \"طارق نجار\",\n            \"photo\": null,\n            \"email\": \"tarek.najjar@uniflow.test\",\n            \"phone\": null,\n            \"university_id\": \"2005\",\n            \"role\": \"teacher\",\n            \"courses_count\": 1\n        },\n        \"specialization\": {\n            \"id\": 1,\n            \"name\": \"هندسة البرمجيات\",\n            \"college\": {\n                \"id\": 1,\n                \"name\": \"كلية الهندسة المعلوماتية\"\n            }\n        },\n        \"chapters\": [\n            {\n                \"id\": 1,\n                \"title\": \"lecture 01\",\n                \"description\": \"introduction softwarde\",\n                \"sort_order\": 1,\n                \"videos\": [],\n                \"files\": [\n                    {\n                        \"id\": 1,\n                        \"title\": \"ملخص المحاضرة\",\n                        \"type\": \"pdf\",\n                        \"url\": \"http://localhost/storage/courses/1/chapters/1/files/sXuoK8Z5PZy0bnjYXGRblBYwCdqxBQ6i7wateU2L.pdf\"\n                    }\n                ],\n                \"quiz\": null\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update course",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "hV2MjxHSPwWDEXwCAMwVQVvpbbX467FLG45YbU0n5f9a82b8",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "هندسة البرمجيات 3",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "تتضمن المواضيع: Use Case، Product Owner، Scrum Master، Self-Organizing Team.",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "صورة جديدة من الجهاز. اترك الحقل معطلاً للإبقاء على الصورة الحالية.",
+                  "src": [],
+                  "disabled": true
+                },
+                {
+                  "key": "teacher_id",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "specialization_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "type": "text"
+                },
+                {
+                  "key": "type",
+                  "value": "practical",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/courses/1",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "courses",
+                "1"
+              ]
+            },
+            "description": "يعدّل المادة. الطلب POST ومعه _method=PUT حتى تصل صورة الجهاز. عطّل حقل image إذا لا تريد تغيير الصورة."
+          },
+          "response": []
+        },
+        {
+          "name": "Teacher updates course details",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{teacher_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "وصف محدّث من المدرّس",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "صورة المادة من الجهاز. عطّل الحقل للإبقاء على الصورة الحالية.",
+                  "src": [],
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}"
+              ]
+            },
+            "description": "المدرّس يعدّل الوصف والصورة فقط. الصورة من الجهاز. الطلب POST ومعه _method=PUT."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete course",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Colleges",
+      "item": [
+        {
+          "name": "List colleges",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/colleges",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "colleges"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "List colleges",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "disabled": true
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/colleges",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "colleges"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.12"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 16:39:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"colleges\": [\n        {\n            \"id\": 3,\n            \"name\": \"كلية إدارة الأعمال\",\n            \"students_count\": 0,\n            \"specializations_count\": 1\n        },\n        {\n            \"id\": 2,\n            \"name\": \"كلية الهندسة المدنية\",\n            \"students_count\": 0,\n            \"specializations_count\": 1\n        },\n        {\n            \"id\": 1,\n            \"name\": \"كلية الهندسة المعلوماتية\",\n            \"students_count\": 11,\n            \"specializations_count\": 3\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create college",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('college_id', String(pm.response.json().college.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"كلية العلوم\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/colleges",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "colleges"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update college",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"كلية العلوم التطبيقية\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/colleges/{{college_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "colleges",
+                "{{college_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete college",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/colleges/{{college_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "colleges",
+                "{{college_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Specializations",
+      "item": [
+        {
+          "name": "List specializations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/specializations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "specializations"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "List specializations",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{admin_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/specializations",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "specializations"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "Text",
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.2.12"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 01 Dec 2026 16:40:04 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"specializations\": [\n        {\n            \"id\": 5,\n            \"name\": \"إدارة الأعمال\",\n            \"college\": {\n                \"id\": 3,\n                \"name\": \"كلية إدارة الأعمال\"\n            },\n            \"courses_count\": 0\n        },\n        {\n            \"id\": 2,\n            \"name\": \"الذكاء الاصطناعي\",\n            \"college\": {\n                \"id\": 1,\n                \"name\": \"كلية الهندسة المعلوماتية\"\n            },\n            \"courses_count\": 0\n        },\n        {\n            \"id\": 4,\n            \"name\": \"الهندسة الإنشائية\",\n            \"college\": {\n                \"id\": 2,\n                \"name\": \"كلية الهندسة المدنية\"\n            },\n            \"courses_count\": 0\n        },\n        {\n            \"id\": 3,\n            \"name\": \"شبكات الحاسوب\",\n            \"college\": {\n                \"id\": 1,\n                \"name\": \"كلية الهندسة المعلوماتية\"\n            },\n            \"courses_count\": 0\n        },\n        {\n            \"id\": 1,\n            \"name\": \"هندسة البرمجيات\",\n            \"college\": {\n                \"id\": 1,\n                \"name\": \"كلية الهندسة المعلوماتية\"\n            },\n            \"courses_count\": 0\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create specialization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('specialization_id', String(pm.response.json().specialization.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"college_id\": \"{{college_id}}\",\n    \"name\": \"نظم المعلومات\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/specializations",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "specializations"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update specialization",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"college_id\": \"{{college_id}}\",\n    \"name\": \"نظم المعلومات\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/specializations/{{specialization_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "specializations",
+                "{{specialization_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete specialization",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/specializations/{{specialization_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "specializations",
+                "{{specialization_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Semester program",
+      "item": [
+        {
+          "name": "Show student program",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/students/{{student_id}}/program",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{student_id}}",
+                "program"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add course to semester",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('program_course_id', String(pm.response.json().program_course.program_course_id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"semester\": 1,\n    \"course_id\": \"{{course_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/students/{{student_id}}/program",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{student_id}}",
+                "program"
+              ]
+            },
+            "description": "الأدمن يضيف المادة إلى البرنامج الفصلي ويسجّل الطالب فيها مباشرة. الحالة تبدأ قيد الدراسة."
+          },
+          "response": []
+        },
+        {
+          "name": "Remove course from semester",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/students/{{student_id}}/program/{{program_course_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{student_id}}",
+                "program",
+                "{{program_course_id}}"
+              ]
+            },
+            "description": "الأدمن يحذف المادة من البرنامج ويحذف تسجيلها."
+          },
+          "response": []
+        },
+        {
+          "name": "My semester program",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{student_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/my-program",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "my-program"
+              ]
+            },
+            "description": "الطالب يعرض برنامجه الفصلي. التسجيل والحذف عند الأدمن."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Teachers",
+      "item": [
+        {
+          "name": "List teachers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/teachers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "teachers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create teacher",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('managed_teacher_id', String(pm.response.json().teacher.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "سامي المدرّس",
+                  "type": "text"
+                },
+                {
+                  "key": "university_id",
+                  "value": "2090",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "sami.teacher@uniflow.test",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "0944123456",
+                  "type": "text"
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "description": "صورة المدرّس من الجهاز، حتى 2 ميغابايت.",
+                  "src": []
+                },
+                {
+                  "key": "password",
+                  "value": "teacher2090",
+                  "type": "text"
+                },
+                {
+                  "key": "password_confirmation",
+                  "value": "teacher2090",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/teachers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "teachers"
+              ]
+            },
+            "description": "ينشئ مدرّساً. الصورة تُختار من الجهاز."
+          },
+          "response": []
+        },
+        {
+          "name": "Show teacher",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/teachers/{{managed_teacher_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "teachers",
+                "{{managed_teacher_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update teacher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "سامي المدرّس",
+                  "type": "text"
+                },
+                {
+                  "key": "university_id",
+                  "value": "2090",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "sami.teacher@uniflow.test",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "0944002090",
+                  "type": "text"
+                },
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "description": "صورة جديدة من الجهاز. عطّل الحقل للإبقاء على الصورة الحالية.",
+                  "src": [],
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/teachers/{{managed_teacher_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "teachers",
+                "{{managed_teacher_id}}"
+              ]
+            },
+            "description": "يعدّل المدرّس. الصورة من الجهاز. الطلب POST ومعه _method=PUT."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete teacher",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{admin_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/teachers/{{managed_teacher_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "teachers",
+                "{{managed_teacher_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "List students",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/students",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "يعرض طلاب جدول students مع الرقم الجامعي والكلية وعدد التسجيلات، بدون كلمة المرور."
+          },
+          "response": []
+        },
+        {
+          "name": "Create student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const student = pm.response.json().student;",
+                  "    pm.collectionVariables.set('managed_student_id', String(student.id));",
+                  "    pm.collectionVariables.set('managed_student_university_id', String(student.university_id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"سارة جديد\",\n  \"university_id\": \"3090\",\n  \"email\": \"sara.new@uniflow.test\",\n  \"college_id\": {{college_id}},\n  \"password\": \"student2090\",\n  \"password_confirmation\": \"student2090\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/students",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students"
+              ]
+            },
+            "description": "ينشئ حساب دخول وحقل الطالب. كلمة المرور تُحفظ في حساب الدخول ولا تُعاد في الاستجابة."
+          },
+          "response": []
+        },
+        {
+          "name": "Show student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const enrollments = pm.response.json().student.enrollments || [];",
+                  "    if (enrollments.length > 0) {",
+                  "        pm.collectionVariables.set('enrollment_id', String(enrollments[0].id));",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/students/{{managed_student_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{managed_student_id}}"
+              ]
+            },
+            "description": "يعرض الطالب ومواد تسجيله. يحفظ رقم أول تسجيل في enrollment_id."
+          },
+          "response": []
+        },
+        {
+          "name": "My enrollments",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{managed_student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/my-enrollments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "my-enrollments"
+              ]
+            },
+            "description": "الطالب يعرض مواد تسجيله وحالاتها. لا يستطيع تسجيلها أو سحبها."
+          },
+          "response": []
+        },
+        {
+          "name": "Update enrollment status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"passed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/students/{{managed_student_id}}/enrollments/{{enrollment_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{managed_student_id}}",
+                "enrollments",
+                "{{enrollment_id}}"
+              ]
+            },
+            "description": "الأدمن يغيّر الحالة إلى قيد الدراسة أو نجاح أو سحب. السحب يبقي المادة في البرنامج."
+          },
+          "response": []
+        },
+        {
+          "name": "Update student",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"سارة المحدّثة\",\n  \"university_id\": \"3090\",\n  \"email\": \"sara.new@uniflow.test\",\n  \"password\": \"student2091\",\n  \"password_confirmation\": \"student2091\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/students/{{managed_student_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{managed_student_id}}"
+              ]
+            },
+            "description": "يعدّل الاسم والبريد والرقم الجامعي وكلمة المرور. الكلية لا تتغير."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete student",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/students/{{managed_student_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "students",
+                "{{managed_student_id}}"
+              ]
+            },
+            "description": "يُرفض الحذف إذا كان لدى الطالب تسجيلات أو برنامج فصلي."
+          },
+          "response": []
+        }
+      ],
+      "description": "إدارة الطالب وتسجيلاته. نفّذ log in admin أولاً. إنشاء الطالب يحفظ managed_student_id."
+    },
+    {
+      "name": "Course reviews",
+      "item": [
+        {
+          "name": "List course reviews",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "reviews"
+              ]
+            },
+            "description": "يعرض كل تقييمات المادة ورسائلها وتاريخ النشر ومتوسط التقييم."
+          },
+          "response": []
+        },
+        {
+          "name": "Submit course review",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"message\": \"شرح واضح ومفيد\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "reviews"
+              ]
+            },
+            "description": "الطالب المسجّل في المادة ينشر تقييماً واحداً من 1 إلى 5 مع رأيه. نفّذ log in student أولاً، وcourse_id لمادة مسجّل فيها."
+          },
+          "response": []
+        },
+        {
+          "name": "Update my course review",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"message\": \"أصبحت المادة أوضح بعد المراجعة\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/reviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "reviews"
+              ]
+            },
+            "description": "يعدّل الطالب تقييمه ورسالته. تاريخ النشر يبقى تاريخ أول نشر، والمتوسط يُعاد حسابه."
+          },
+          "response": []
+        }
+      ],
+      "description": "تقييم المواد. الطالب يقيّم مادة مسجّل فيها من 1 إلى 5 مع رسالة. المتوسط يُحفظ على المادة."
+    },
+    {
+      "name": "Announcements",
+      "item": [
+        {
+          "name": "List announcements",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/announcements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "announcements"
+              ]
+            },
+            "description": "يعرض كل الإعلانات. الأدمن يرى القادمة أيضاً، والطالب والمدرّس يريان ما حان وقت نشره فقط."
+          },
+          "response": []
+        },
+        {
+          "name": "Create announcement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('announcement_id', String(pm.response.json().announcement.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "بدء التسجيل للفصل الثاني",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "يفتح التسجيل يوم الاثنين من الساعة التاسعة.",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "صورة الإعلان من الجهاز، حتى 2 ميغابايت.",
+                  "src": []
+                },
+                {
+                  "key": "published_at",
+                  "value": "2026-12-01 09:00:00",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/announcements",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "announcements"
+              ]
+            },
+            "description": "ينشر إعلاناً. الصورة مطلوبة وتُختار من الجهاز."
+          },
+          "response": []
+        },
+        {
+          "name": "Show announcement",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/announcements/{{announcement_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "announcements",
+                "{{announcement_id}}"
+              ]
+            },
+            "description": "يعرض إعلاناً واحداً."
+          },
+          "response": []
+        },
+        {
+          "name": "Update announcement",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "تأجيل التسجيل للفصل الثاني",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "تم تأجيل التسجيل إلى يوم الثلاثاء.",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "صورة جديدة من الجهاز. عطّل الحقل للإبقاء على الصورة الحالية.",
+                  "src": [],
+                  "disabled": true
+                },
+                {
+                  "key": "published_at",
+                  "value": "2026-12-02 09:00:00",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/announcements/{{announcement_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "announcements",
+                "{{announcement_id}}"
+              ]
+            },
+            "description": "يعدّل الإعلان. الصورة من الجهاز. الطلب POST ومعه _method=PUT."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete announcement",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/announcements/{{announcement_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "announcements",
+                "{{announcement_id}}"
+              ]
+            },
+            "description": "الأدمن يحذف الإعلان."
+          },
+          "response": []
+        }
+      ],
+      "description": "الإعلانات. النشر والتعديل والحذف للأدمن فقط. الطالب والمدرّس يريان الإعلانات التي حان وقت نشرها."
+    },
+    {
+      "name": "Chapters",
+      "item": [
+        {
+          "name": "List chapters",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const chapters = pm.response.json().chapters || [];",
+                  "    if (chapters.length > 0) {",
+                  "        pm.collectionVariables.set('chapter_id', String(chapters[0].id));",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/chapters",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "chapters"
+              ]
+            },
+            "description": "يعرض محاضرات المادة مرتبة برقم المحاضرة، مع فيديوهاتها وملفاتها وكويزها."
+          },
+          "response": []
+        },
+        {
+          "name": "Create chapter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('chapter_id', String(pm.response.json().chapter.id));",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": [],
+                "requests": []
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "ctWrGJmqIjuUjG5xMY1XHXTtUmPDIxMtD1zFye5e10e29ce0",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"المحاضرة الأولى\",\n  \"description\": \"مقدمة في المادة\",\n  \"sort_order\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/courses//chapters",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "courses",
+                "",
+                "chapters"
+              ]
+            },
+            "description": "ينشئ محاضرة بعنوان ووصف ورقم ترتيبها داخل المادة."
+          },
+          "response": []
+        },
+        {
+          "name": "Show chapter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}"
+              ]
+            },
+            "description": "يعرض محاضرة واحدة مع فيديوهاتها وملفاتها وكويزها."
+          },
+          "response": []
+        },
+        {
+          "name": "Update chapter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"المحاضرة الأولى المعدلة\",\n  \"description\": \"وصف محدث\",\n  \"sort_order\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}"
+              ]
+            },
+            "description": "يعدّل عنوان المحاضرة أو وصفها أو رقمها."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete chapter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}"
+              ]
+            },
+            "description": "يحذف المحاضرة مع فيديوهاتها وملفاتها وكويزها."
+          },
+          "response": []
+        }
+      ],
+      "description": "محاضرات المادة: عرضها وإضافتها وتعديلها وحذفها."
+    },
+    {
+      "name": "Videos",
+      "item": [
+        {
+          "name": "List videos",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}/videos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}",
+                "videos"
+              ]
+            },
+            "description": "يعرض كل فيديوهات المحاضرة."
+          },
+          "response": []
+        },
+        {
+          "name": "Add video",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('video_id', String(pm.response.json().video.id));",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": [],
+                "requests": []
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "BQdH2vW9fZ0lzATowYkzLKKewNWGpoDa8L5CABHk2a2ef0a3",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "شرح المقدمة",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "description": "ملف الفيديو من الجهاز.",
+                  "src": []
+                },
+                {
+                  "key": "sort_order",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/chapters/1/videos",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "chapters",
+                "1",
+                "videos"
+              ]
+            },
+            "description": "يرفع فيديو المحاضرة من الجهاز. الصيغ: mp4 أو mov أو webm أو mkv أو avi، حتى 30 ميغابايت."
+          },
+          "response": []
+        },
+        {
+          "name": "Update video",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PUT",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "شرح المقدمة المحدث",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "description": "فيديو جديد من الجهاز. عطّل الحقل للإبقاء على الملف الحالي.",
+                  "src": [],
+                  "disabled": true
+                },
+                {
+                  "key": "sort_order",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{video_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "{{video_id}}"
+              ]
+            },
+            "description": "يعدّل الفيديو. لاستبدال الملف اختر ملفاً من الجهاز. الطلب POST ومعه _method=PUT."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete video",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{video_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "{{video_id}}"
+              ]
+            },
+            "description": "يحذف الفيديو من المحاضرة."
+          },
+          "response": []
+        },
+        {
+          "name": "Show video",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacher_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{video_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "{{video_id}}"
+              ]
+            },
+            "description": "يعيد بيانات الفيديو ورابط تشغيل موقّع صالح 12 ساعة. المشاهدة متاحة للأدمن ولمدرّس المادة وللطالب المسجّل فيها بحالة يدرس أو ناجح."
+          },
+          "response": []
+        },
+        {
+          "name": "Stream video",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacher_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{video_id}}/stream",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "{{video_id}}",
+                "stream"
+              ]
+            },
+            "description": "يشغّل ملف الفيديو. يمكن فتح رابط url الراجع من List videos لأنه موقّع، أو إرسال توكن الأدمن أو مدرّس المادة أو الطالب المسجّل. بدون توقيع وبدون صلاحية يرجع 403."
+          },
+          "response": []
+        }
+      ],
+      "description": "فيديوهات المحاضرة. كل فيديو رابط، والمحاضرة تحوي عدة فيديوهات."
+    },
+    {
+      "name": "Files",
+      "item": [
+        {
+          "name": "List files",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}",
+                "files"
+              ]
+            },
+            "description": "يعرض كل ملفات المحاضرة."
+          },
+          "response": []
+        },
+        {
+          "name": "Add chapter file",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('chapter_file_id', String(pm.response.json().file.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "ملخص المحاضرة",
+                  "type": "text"
+                },
+                {
+                  "key": "type",
+                  "value": "pdf",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "value": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}/files",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}",
+                "files"
+              ]
+            },
+            "description": "يرفع ملف PDF أو بوربوينت. اختر الملف من جهازك، والنوع pdf أو powerpoint."
+          },
+          "response": []
+        },
+        {
+          "name": "Update chapter file",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "ملخص المحاضرة المحدث",
+                  "type": "text"
+                },
+                {
+                  "key": "type",
+                  "value": "pdf",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "type": "file",
+                  "value": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/chapter-files/{{chapter_file_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapter-files",
+                "{{chapter_file_id}}"
+              ]
+            },
+            "description": "يعدّل عنوان الملف أو نوعه. يمكن استبدال الملف نفسه."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete chapter file",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/chapter-files/{{chapter_file_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapter-files",
+                "{{chapter_file_id}}"
+              ]
+            },
+            "description": "يحذف ملف المحاضرة."
+          },
+          "response": []
+        }
+      ],
+      "description": "ملفات المحاضرة من نوع PDF أو بوربوينت. المحاضرة تحوي عدة ملفات."
+    },
+    {
+      "name": "Quizzes",
+      "item": [
+        {
+          "name": "Create quiz",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('quiz_id', String(pm.response.json().quiz.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"كويز المحاضرة الأولى\",\n  \"duration_minutes\": 15,\n  \"full_mark\": 20,\n  \"questions_count\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}/quiz",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}",
+                "quiz"
+              ]
+            },
+            "description": "ينشئ كويز المحاضرة: المدة بالدقائق، العلامة الكاملة، وعدد الأسئلة. محاضرة واحدة لها كويز واحد."
+          },
+          "response": []
+        },
+        {
+          "name": "Show quiz",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/chapters/{{chapter_id}}/quiz",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapters",
+                "{{chapter_id}}",
+                "quiz"
+              ]
+            },
+            "description": "يعرض كويز المحاضرة."
+          },
+          "response": []
+        },
+        {
+          "name": "Update quiz",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"كويز المحاضرة الأولى\",\n  \"duration_minutes\": 20,\n  \"full_mark\": 25,\n  \"questions_count\": 12\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/quizzes/{{quiz_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "quizzes",
+                "{{quiz_id}}"
+              ]
+            },
+            "description": "يعدّل مدة الكويز أو علامته أو عدد أسئلته."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete quiz",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/quizzes/{{quiz_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "quizzes",
+                "{{quiz_id}}"
+              ]
+            },
+            "description": "يحذف كويز المحاضرة."
+          },
+          "response": []
+        }
+      ],
+      "description": "كويز المحاضرة. لكل محاضرة كويز واحد: مدة وعلامة كاملة وعدد أسئلة."
+    },
+    {
+      "name": "Course chat",
+      "item": [
+        {
+          "name": "List course messages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const messages = pm.response.json().messages || [];",
+                  "    if (messages.length > 0) {",
+                  "        pm.collectionVariables.set('last_message_id', String(messages[messages.length - 1].id));",
+                  "        pm.collectionVariables.set('message_id', String(messages[messages.length - 1].id));",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "messages"
+              ]
+            },
+            "description": "آخر الرسائل من الأقدم إلى الأحدث. meta.newest_id هو آخر رقم وصل، و meta.has_older يعني يوجد رسائل أقدم."
+          },
+          "response": []
+        },
+        {
+          "name": "List older messages",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/messages?before_id={{last_message_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "before_id",
+                  "value": "{{last_message_id}}"
+                }
+              ]
+            },
+            "description": "رسائل أقدم من الرقم الحالي. تستخدم عند سحب الشات للأعلى."
+          },
+          "response": []
+        },
+        {
+          "name": "List new messages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const messages = pm.response.json().messages || [];",
+                  "    if (messages.length > 0) {",
+                  "        pm.collectionVariables.set('last_message_id', String(messages[messages.length - 1].id));",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/messages?after_id={{last_message_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "messages"
+              ],
+              "query": [
+                {
+                  "key": "after_id",
+                  "value": "{{last_message_id}}"
+                }
+              ]
+            },
+            "description": "الرسائل التي وصلت بعد آخر رسالة معروضة. الواجهة تعيد هذا الطلب كل بضع ثوان وتضيف الناتج أسفل الشات."
+          },
+          "response": []
+        },
+        {
+          "name": "Send course message",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const message = pm.response.json().message;",
+                  "    pm.collectionVariables.set('message_id', String(message.id));",
+                  "    pm.collectionVariables.set('last_message_id', String(message.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"مرحبا، هل من توضيح عن المحاضرة؟\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/messages",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "messages"
+              ]
+            },
+            "description": "يرسل رسالة في شات المادة. المرسل هو صاحب التوكن."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete my message",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/messages/{{message_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "messages",
+                "{{message_id}}"
+              ]
+            },
+            "description": "يحذف رسالة المرسل نفسه. الأدمن يستطيع حذف أي رسالة."
+          },
+          "response": []
+        }
+      ],
+      "description": "شات المادة. الطلاب المسجّلون ومدرّس المادة والأدمن. كل رسالة فيها اسم المرسل ودوره ووقت الإرسال."
+    },
+    {
+      "name": "College teachers",
+      "item": [
+        {
+          "name": "College teachers for student",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/college/teachers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "college",
+                "teachers"
+              ]
+            },
+            "description": "الطالب يرى مدرّسي كليته. المدرّس يظهر إذا كان يدرّس مادة واحدة على الأقل ضمن اختصاصات هذه الكلية، ومعه مواده في هذه الكلية فقط."
+          },
+          "response": []
+        },
+        {
+          "name": "College teachers for teacher",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacher_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/college/teachers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "college",
+                "teachers"
+              ]
+            },
+            "description": "المدرّس يرى مدرّسي الكليات التي يدرّس فيها، مع مواد كل مدرّس داخل تلك الكليات."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Course progress",
+      "item": [
+        {
+          "name": "My course progress",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/progress",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "progress"
+              ]
+            },
+            "description": "تقدم الطالب في المادة من 100. النسبة = عدد كويزات المحاضرات التي نجح فيها ÷ عدد المحاضرات التي لها كويز × 100. الرسوب لا يزيد النسبة."
+          },
+          "response": []
+        },
+        {
+          "name": "Course progress for teacher",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{teacher_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/courses/{{course_id}}/progress",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "{{course_id}}",
+                "progress"
+              ]
+            },
+            "description": "مدرّس المادة أو الأدمن يرى تقدم كل طالب مسجّل بحالة يدرس أو ناجح."
+          },
+          "response": []
+        },
+        {
+          "name": "Submit quiz result",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"result\": \"passed\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/quizzes/{{quiz_id}}/result",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "quizzes",
+                "{{quiz_id}}",
+                "result"
+              ]
+            },
+            "description": "تطبيق الطالب يرسل نتيجة الكويز بعد رجوعها من نظام الذكاء الاصطناعي: passed أو failed. النجاح يبقى محفوظاً حتى لو أُعيد الكويز لاحقاً ورسب. الرد يتضمن التقدم المحدّث."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    },
+    {
+      "key": "teacher_token",
+      "value": ""
+    },
+    {
+      "key": "student_token",
+      "value": ""
+    },
+    {
+      "key": "student_id",
+      "value": ""
+    },
+    {
+      "key": "college_id",
+      "value": "1"
+    },
+    {
+      "key": "specialization_id",
+      "value": "1"
+    },
+    {
+      "key": "course_id",
+      "value": "1"
+    },
+    {
+      "key": "program_course_id",
+      "value": ""
+    },
+    {
+      "key": "teacher_id",
+      "value": "1"
+    },
+    {
+      "key": "managed_teacher_id",
+      "value": ""
+    },
+    {
+      "key": "managed_student_id",
+      "value": ""
+    },
+    {
+      "key": "managed_student_university_id",
+      "value": ""
+    },
+    {
+      "key": "managed_student_token",
+      "value": ""
+    },
+    {
+      "key": "enrollment_id",
+      "value": ""
+    },
+    {
+      "key": "announcement_id",
+      "value": ""
+    },
+    {
+      "key": "chapter_id",
+      "value": "1"
+    },
+    {
+      "key": "video_id",
+      "value": ""
+    },
+    {
+      "key": "chapter_file_id",
+      "value": ""
+    },
+    {
+      "key": "quiz_id",
+      "value": ""
+    },
+    {
+      "key": "last_message_id",
+      "value": ""
+    },
+    {
+      "key": "message_id",
+      "value": ""
+    }
+  ]
+}

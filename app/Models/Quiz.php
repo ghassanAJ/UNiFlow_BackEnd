@@ -30,6 +30,11 @@ class Quiz extends Model
         return $this->hasMany(Question::class);
     }
 
+    public function results(): HasMany
+    {
+        return $this->hasMany(QuizResult::class);
+    }
+
     /**
      * @return array<string, mixed>
      */

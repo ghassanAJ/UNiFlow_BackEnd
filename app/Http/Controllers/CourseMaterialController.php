@@ -12,18 +12,58 @@ use App\Support\CourseAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CourseMaterialController extends Controller
 {
     public function indexVideos(Request $request, Chapter $chapter): JsonResponse
     {
-        if (! $this->canRead($request, $chapter)) {
+        if (! CourseAccess::canWatchVideo($request->user(), $chapter->course)) {
             return CourseAccess::forbidden();
         }
 
         return response()->json([
             'videos' => $chapter->videos->map(fn (Video $video) => $video->toApiArray())->all(),
         ]);
+    }
+
+    public function showVideo(Request $request, Video $video): JsonResponse
+    {
+        $video->loadMissing('chapter.course');
+
+        if (! CourseAccess::canWatchVideo($request->user(), $video->chapter->course)) {
+            return CourseAccess::forbidden();
+        }
+
+        return response()->json([
+            'video' => $video->toApiArray(),
+        ]);
+    }
+
+    public function streamVideo(Request $request, Video $video): StreamedResponse|JsonResponse|\Illuminate\Http\RedirectResponse
+    {
+        $video->loadMissing('chapter.course');
+        $user = $request->user() ?? auth('sanctum')->user();
+        $signed = $request->hasValidSignature();
+
+        if (! $signed && ($user === null || ! CourseAccess::canWatchVideo($user, $video->chapter->course))) {
+            return CourseAccess::forbidden();
+        }
+
+        if ($video->path && Storage::disk('public')->exists($video->path)) {
+            return Storage::disk('public')->response($video->path, $video->title, [
+                'Accept-Ranges' => 'bytes',
+                'Content-Disposition' => 'inline',
+            ]);
+        }
+
+        if (is_string($video->url) && $video->url !== '') {
+            return redirect()->away($video->url);
+        }
+
+        return response()->json([
+            'message' => 'ملف الفيديو غير موجود.',
+        ], 404);
     }
 
     public function storeVideo(StoreVideoRequest $request, Chapter $chapter): JsonResponse

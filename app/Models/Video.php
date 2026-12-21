@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 
 class Video extends Model
 {
@@ -34,7 +35,11 @@ class Video extends Model
         $url = $this->url;
 
         if (($url === null || $url === '') && $this->path) {
-            $url = Storage::disk('public')->url($this->path);
+            $url = URL::temporarySignedRoute(
+                'videos.stream',
+                now()->addHours(12),
+                ['video' => $this->id],
+            );
         }
 
         return [

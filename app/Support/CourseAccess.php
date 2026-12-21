@@ -16,7 +16,11 @@ class CourseAccess
             return true;
         }
 
-        return $user->isStudent() && $course->status === CourseStatus::Available;
+        if (! $user->isStudent()) {
+            return false;
+        }
+
+        return $course->status === CourseStatus::Available || self::isEnrolled($user, $course);
     }
 
     public static function canManage(User $user, Course $course): bool
@@ -32,9 +36,12 @@ class CourseAccess
             return true;
         }
 
-        return $user->isStudent()
-            && $course->status === CourseStatus::Available
-            && self::isEnrolled($user, $course);
+        return $user->isStudent() && self::isEnrolled($user, $course);
+    }
+
+    public static function canWatchVideo(User $user, Course $course): bool
+    {
+        return self::canManage($user, $course) || ($user->isStudent() && self::isEnrolled($user, $course));
     }
 
     public static function canChat(User $user, Course $course): bool

@@ -142,7 +142,12 @@ class StudentController extends Controller
             ->with('course.specialization')
             ->orderBy('id')
             ->get()
-            ->map(fn (Enrollment $enrollment) => $enrollment->toApiArray())
+            ->map(function (Enrollment $enrollment) use ($request) {
+                $payload = $enrollment->toApiArray();
+                $payload['progress'] = \App\Support\CourseProgress::for($request->user(), $enrollment->course);
+
+                return $payload;
+            })
             ->all();
 
         return response()->json([
