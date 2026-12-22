@@ -1591,6 +1591,16 @@
         {
           "name": "List teachers",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [
               {
@@ -1615,7 +1625,8 @@
                 "api",
                 "teachers"
               ]
-            }
+            },
+            "description": "أي مستخدم مسجّل: طالب أو مدرّس أو أدمن. يعيد كل المدرّسين مع موادهم. صورة المدرّس في الحقل photo رابط عام يفتح بدون توكن."
           },
           "response": []
         },
@@ -1704,6 +1715,16 @@
         {
           "name": "Show teacher",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [
               {
@@ -1729,7 +1750,8 @@
                 "teachers",
                 "{{managed_teacher_id}}"
               ]
-            }
+            },
+            "description": "أي مستخدم مسجّل يرى مدرّساً واحداً مع مواده. صورة المدرّس رابط عام."
           },
           "response": []
         },
@@ -1828,6 +1850,27 @@
                 "{{managed_teacher_id}}"
               ]
             }
+          },
+          "response": []
+        },
+        {
+          "name": "Teacher photo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/teachers/{{managed_teacher_id}}/photo",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "teachers",
+                "{{managed_teacher_id}}",
+                "photo"
+              ]
+            },
+            "description": "صورة المدرّس عامة وتفتح بدون تسجيل دخول وبدون توكن."
           },
           "response": []
         }
@@ -2982,7 +3025,7 @@
                 "files"
               ]
             },
-            "description": "يعرض كل ملفات المحاضرة."
+            "description": "ملفات المحاضرة للطالب المسجّل في المادة ولمدرّس المادة وللأدمن. الحقل url رابط موقّع يفتح الملف مباشرة."
           },
           "response": []
         },
@@ -3127,6 +3170,37 @@
               ]
             },
             "description": "يحذف ملف المحاضرة."
+          },
+          "response": []
+        },
+        {
+          "name": "Download chapter file",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{student_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/chapter-files/{{chapter_file_id}}/download",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "chapter-files",
+                "{{chapter_file_id}}",
+                "download"
+              ]
+            },
+            "description": "تحميل ملف المحاضرة. يمكن فتح رابط url الراجع من List files لأنه موقّع، أو إرسال توكن الطالب المسجّل أو مدرّس المادة أو الأدمن. غير ذلك 403."
           },
           "response": []
         }

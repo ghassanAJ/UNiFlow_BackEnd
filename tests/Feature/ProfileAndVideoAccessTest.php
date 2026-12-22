@@ -79,6 +79,47 @@ class ProfileAndVideoAccessTest extends TestCase
             ->assertJsonPath('program.0.courses.0.course.title', 'قواعد البيانات');
     }
 
+    public function test_teacher_photo_is_public_and_course_members_can_open_chapter_files(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('teachers/hani.png', 'photo-bytes');
+
+        $teacher = User::factory()->teacher()->create(['password' => 'teacher12345']);
+        $teacher->teacherProfile->update(['photo' => 'teachers/hani.png']);
+        $student = User::factory()->student()->create(['password' => 'student12345']);
+        $outsider = User::factory()->student()->create(['password' => 'student54321']);
+        $course = Course::factory()->available()->for($teacher->teacherProfile, 'teacher')->create();
+        $chapter = Chapter::factory()->for($course)->create();
+        Enrollment::factory()->studying()->for($student, 'student')->for($course)->create();
+
+        $this->get('/api/teachers/'.$teacher->teacherProfile->id.'/photo')->assertOk();
+
+        $teacherToken = $this->tokenFor($teacher, 'teacher12345');
+        $fileId = $this->withToken($teacherToken)->post("/api/chapters/{$chapter->id}/files", [
+            'title' => 'ملخص',
+            'type' => 'pdf',
+            'file' => UploadedFile::fake()->create('notes.pdf', 20, 'application/pdf'),
+        ])->assertCreated()->json('file.id');
+
+        $url = $this->withToken($teacherToken)->getJson("/api/chapters/{$chapter->id}/files")
+            ->assertOk()
+            ->json('files.0.url');
+
+        $this->get($url)->assertOk();
+
+        $this->app['auth']->forgetGuards();
+        $studentToken = $this->tokenFor($student, 'student12345');
+        $this->withToken($studentToken)->getJson("/api/chapters/{$chapter->id}/files")
+            ->assertOk()
+            ->assertJsonPath('files.0.id', $fileId);
+        $this->withToken($studentToken)->get("/api/chapter-files/{$fileId}/download")->assertOk();
+
+        $this->app['auth']->forgetGuards();
+        $outsiderToken = $this->tokenFor($outsider, 'student54321');
+        $this->withToken($outsiderToken)->getJson("/api/chapters/{$chapter->id}/files")->assertForbidden();
+        $this->withToken($outsiderToken)->get("/api/chapter-files/{$fileId}/download")->assertForbidden();
+    }
+
     public function test_enrolled_student_teacher_and_admin_can_watch_a_video(): void
     {
         Storage::fake('public');

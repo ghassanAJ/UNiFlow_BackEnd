@@ -41,7 +41,7 @@ class Teacher extends Model
         $payload = [
             'id' => $this->id,
             'name' => $this->name,
-            'photo' => PublicUrl::from($this->photo),
+            'photo' => $this->photoUrl(),
             'email' => $this->email,
             'phone' => $this->phone,
             'university_id' => $this->user->university_id,
@@ -67,5 +67,18 @@ class Teacher extends Model
         }
 
         return $payload;
+    }
+
+    public function photoUrl(): ?string
+    {
+        if ($this->photo === null || $this->photo === '') {
+            return null;
+        }
+
+        if (preg_match('#^https?://#i', $this->photo) === 1 && ! str_contains($this->photo, '/storage/teachers/')) {
+            return $this->photo;
+        }
+
+        return route('teachers.photo', $this);
     }
 }

@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Support\PublicUrl;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -47,7 +46,7 @@ class CourseMessage extends Model
                     ?? $sender->teacherProfile->name
                     ?? $sender->name,
                 'role' => $sender->role->value,
-                'photo' => PublicUrl::from($sender->teacherProfile->photo ?? null),
+                'photo' => $sender->teacherProfile?->photoUrl(),
             ],
         ];
     }

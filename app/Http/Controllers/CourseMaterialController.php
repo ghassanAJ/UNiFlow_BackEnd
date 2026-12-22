@@ -122,12 +122,33 @@ class CourseMaterialController extends Controller
 
     public function indexFiles(Request $request, Chapter $chapter): JsonResponse
     {
-        if (! $this->canRead($request, $chapter)) {
+        if (! CourseAccess::canWatchVideo($request->user(), $chapter->course)) {
             return CourseAccess::forbidden();
         }
 
         return response()->json([
             'files' => $chapter->files->map(fn (PdfFile $file) => $file->toApiArray())->all(),
+        ]);
+    }
+
+    public function downloadFile(Request $request, PdfFile $chapterFile): StreamedResponse|JsonResponse
+    {
+        $chapterFile->loadMissing('chapter.course');
+        $user = $request->user() ?? auth('sanctum')->user();
+        $signed = $request->hasValidSignature();
+
+        if (! $signed && ($user === null || ! CourseAccess::canWatchVideo($user, $chapterFile->chapter->course))) {
+            return CourseAccess::forbidden();
+        }
+
+        if (! $chapterFile->path || ! Storage::disk('public')->exists($chapterFile->path)) {
+            return response()->json([
+                'message' => 'الملف غير موجود.',
+            ], 404);
+        }
+
+        return Storage::disk('public')->response($chapterFile->path, $chapterFile->title, [
+            'Content-Disposition' => 'inline',
         ]);
     }
 

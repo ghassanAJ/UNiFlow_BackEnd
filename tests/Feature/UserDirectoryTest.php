@@ -50,7 +50,9 @@ class UserDirectoryTest extends TestCase
         ])->json('token');
 
         $this->withToken($teacherToken)->getJson('/api/students')->assertForbidden();
-        $this->withToken($teacherToken)->getJson('/api/teachers')->assertForbidden();
+        $this->withToken($teacherToken)->getJson('/api/teachers')
+            ->assertOk()
+            ->assertJsonPath('teachers.0.university_id', $teacher->university_id);
 
         $this->app['auth']->forgetGuards();
 
@@ -60,7 +62,9 @@ class UserDirectoryTest extends TestCase
         ])->json('token');
 
         $this->withToken($studentToken)->getJson('/api/students')->assertForbidden();
-        $this->withToken($studentToken)->getJson('/api/teachers')->assertForbidden();
+        $this->withToken($studentToken)->getJson('/api/teachers')
+            ->assertOk()
+            ->assertJsonPath('teachers.0.name', $teacher->name);
     }
 
     public function test_a_guest_cannot_list_students_or_teachers(): void

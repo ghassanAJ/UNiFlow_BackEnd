@@ -7,24 +7,57 @@ use App\Http\Requests\TeacherRequest;
 use App\Models\Teacher;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class TeacherController extends Controller
 {
     public function index(): JsonResponse
     {
         $teachers = Teacher::query()
-            ->with('user')
+            ->with(['user', 'courses.specialization'])
             ->withCount('courses')
             ->get()
             ->sortBy(fn (Teacher $teacher) => $teacher->user->university_id)
             ->values()
-            ->map(fn (Teacher $teacher) => $teacher->toApiArray())
+            ->map(fn (Teacher $teacher) => $teacher->toApiArray(withCourses: true))
             ->all();
 
         return response()->json([
             'teachers' => $teachers,
+        ]);
+    }
+
+    public function photo(Teacher $teacher): StreamedResponse|RedirectResponse|JsonResponse
+    {
+        $photo = $teacher->photo;
+
+        if ($photo === null || $photo === '') {
+            return response()->json([
+                'message' => 'لا توجد صورة لهذا المدرّس.',
+            ], 404);
+        }
+
+        if (preg_match('#^https?://#i', $photo) === 1 && ! str_contains($photo, '/storage/teachers/')) {
+            return redirect()->away($photo);
+        }
+
+        $path = $photo;
+        if (preg_match('#/storage/(.+)$#', $photo, $matches) === 1) {
+            $path = $matches[1];
+        }
+
+        if (! Storage::disk('public')->exists($path)) {
+            return response()->json([
+                'message' => 'صورة المدرّس غير موجودة.',
+            ], 404);
+        }
+
+        return Storage::disk('public')->response($path, null, [
+            'Content-Disposition' => 'inline',
+            'Cache-Control' => 'public, max-age=3600',
         ]);
     }
 

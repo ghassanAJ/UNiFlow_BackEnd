@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\Role;
-use App\Support\PublicUrl;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -163,7 +162,7 @@ class User extends Authenticatable
             $this->loadMissing('teacherProfile');
             $payload['teacher_id'] = $this->teacherProfile?->id;
             $payload['phone'] = $this->teacherProfile?->phone;
-            $payload['photo'] = PublicUrl::from($this->teacherProfile?->photo);
+            $payload['photo'] = $this->teacherProfile?->photoUrl();
         }
 
         return $payload;

@@ -6,7 +6,7 @@ use App\Enums\ChapterFileType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 
 class PdfFile extends Model
 {
@@ -41,7 +41,11 @@ class PdfFile extends Model
             'id' => $this->id,
             'title' => $this->title,
             'type' => $this->type?->value ?? ChapterFileType::Pdf->value,
-            'url' => $this->path ? Storage::disk('public')->url($this->path) : null,
+            'url' => $this->path ? URL::temporarySignedRoute(
+                'chapter-files.download',
+                now()->addHours(12),
+                ['chapterFile' => $this->id],
+            ) : null,
         ];
     }
 }
